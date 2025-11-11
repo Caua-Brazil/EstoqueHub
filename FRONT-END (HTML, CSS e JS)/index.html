@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstoqueHub - Controle de Estoque</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <img src="images/logo.png" alt="EstoqueHub Logo" class="sidebar-full-logo">
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-tab="items">
+                    <img src="images/cubo.png" alt="Ícone Item" class="nav-icon">
+                    <span>Itens de Estoque</span>
+                </button>
+                <button class="nav-item" data-tab="suppliers">
+                    <img src="images/carro.png" alt="Ícone Fornecedor" class="nav-icon">
+                    <span>Fornecedores</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span style="font-size: 12px; opacity: 0.7;">Cauã Brazil - Avaliação</span>
+            </div>
+        </aside>
+
+        <div class="main-content">
+            <header class="header">
+                <button class="menu-btn" id="menuBtn" title="Menu">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24">
+                        <path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/>
+                    </svg>
+                </button>
+                <h2 class="header-title">Controle de Estoque</h2>
+                <div class="header-actions"></div>
+            </header>
+
+            <div class="content">
+                <div class="tabs active" id="items-tab">
+                    <div class="content-header">
+                        <div>
+                            <h1>Itens de Estoque</h1>
+                            <p>Gerenciar todos os itens do seu estoque</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="openItemForm()">+ Novo Item</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="search-container">
+                                <span class="search-icon">🔍</span>
+                                <input type="text" class="search-input" id="itemsSearch" placeholder="Buscar por nome, categoria ou fornecedor...">
+                            </div>
+                        </div>
+
+                        <div class="table-container">
+                            <table id="itemsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Categoria</th>
+                                        <th>Qtd.</th>
+                                        <th>Preço</th>
+                                        <th>Fornecedor</th>
+                                        <th>Data Aquisição</th>
+                                        <th>Status</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="itemsTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tabs" id="suppliers-tab">
+                    <div class="content-header">
+                        <div>
+                            <h1>Fornecedores</h1>
+                            <p>Gerenciar fornecedores e seus itens</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="openFornecedorForm()">+ Novo Fornecedor</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="search-container">
+                                <span class="search-icon">🔍</span>
+                                <input type="text" class="search-input" id="suppliersSearch" placeholder="Buscar por nome, email ou CNPJ...">
+                            </div>
+                        </div>
+
+                        <div class="card-grid" id="suppliersCardGrid"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="modalItem" class="modal">
+            <div class="modal-content">
+                <h2 id="formItemTitle">Novo Item</h2>
+                <form id="formItem">
+                    <div class="form-group">
+                        <label for="itemNome">Nome <span class="required">*</span></label>
+                        <input type="text" id="itemNome" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="itemQtd">Quantidade <span class="required">*</span></label>
+                            <input type="number" id="itemQtd" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemPreco">Preço (R$)</label>
+                            <input type="text" id="itemPreco" placeholder="0,00">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="itemCategoria">Categoria</label>
+                            <input type="text" id="itemCategoria">
+                        </div>
+                        <div class="form-group">
+                            <label for="itemDataAquisicao">Data Aquisição</label>
+                            <input type="date" id="itemDataAquisicao">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="itemFornecedorSelect">Fornecedor <span class="required">*</span></label>
+                        <select id="itemFornecedorSelect" required>
+                            <option value="">Selecione um fornecedor</option>
+                        </select>
+                    </div>
+                    
+                    <div class="modal-buttons">
+                        <button type="button" class="btn btn-secondary" onclick="closeItemForm()">Cancelar</button>
+                        <button type="button" class="btn btn-primary" onclick="salvarItem()">Salvar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="modalFornecedor" class="modal">
+            <div class="modal-content">
+                <h2 id="formFornecedorTitle">Novo Fornecedor</h2>
+                <form id="formFornecedor">
+                    <div class="form-group">
+                        <label for="fornecedorNome">Nome <span class="required">*</span></label>
+                        <input type="text" id="fornecedorNome" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fornecedorCnpj">CNPJ <span class="required">*</span></label>
+                        <input type="text" id="fornecedorCnpj" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fornecedorEmail">Email <span class="required">*</span></label>
+                            <input type="email" id="fornecedorEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fornecedorTelefone">Telefone <span class="required">*</span></label>
+                            <input type="text" id="fornecedorTelefone" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="fornecedorEndereco">Endereço <span class="required">*</span></label>
+                        <input type="text" id="fornecedorEndereco" required>
+                    </div>
+                    
+                    <div class="modal-buttons">
+                        <button type="button" class="btn btn-secondary" onclick="closeFornecedorForm()">Cancelar</button>
+                        <button type="button" class="btn btn-primary" onclick="salvarFornecedor()">Salvar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="toastContainer"></div>
+
+        <div id="confirmModal" class="modal">
+            <div class="modal-content-confirm">
+                <h3 id="confirmMessage">Tem certeza?</h3>
+                <p id="confirmSubMessage">Esta ação não pode ser desfeita.</p>
+                <div class="modal-buttons">
+                    <button id="confirmNo" class="btn btn-secondary" onclick="closeConfirmModal()">Não</button>
+                    <button id="confirmYes" class="btn btn-danger">Excluir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
